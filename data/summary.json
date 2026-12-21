@@ -1,0 +1,64 @@
+{
+  "project_title": "Healthcare Insurance Insights",
+  "record_count": 1338,
+  "columns": [
+    "age",
+    "sex",
+    "bmi",
+    "children",
+    "smoker",
+    "region",
+    "charges"
+  ],
+  "descriptive_statistics": {
+    "age": {
+      "mean": 39.20702541106129,
+      "standard_deviation": 14.049960379216172,
+      "minimum": 18.0,
+      "maximum": 64.0,
+      "median": 39.0
+    },
+    "bmi": {
+      "mean": 30.66339686098655,
+      "standard_deviation": 6.098186911679017,
+      "minimum": 15.96,
+      "maximum": 53.13,
+      "median": 30.4
+    },
+    "children": {
+      "mean": 1.0949177877429,
+      "standard_deviation": 1.2054927397819095,
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "median": 1.0
+    },
+    "charges": {
+      "mean": 13270.422265141257,
+      "standard_deviation": 12110.011236693994,
+      "minimum": 1121.8739,
+      "maximum": 63770.42801,
+      "median": 9382.033
+    }
+  },
+  "correlations": {
+    "age_and_charges": 0.29900819333064754,
+    "bmi_and_charges": 0.19834096883362895,
+    "region_and_charges": -0.006208234909444512,
+    "sex_and_charges": -0.05729206220202548
+  },
+  "findings": [
+    "Age is positively correlated with premium charges (r = 0.30); the average charge rises from $9,744 in the '18 to 35' group to $18,085 in the '50 and up' group.",
+    "BMI has a weaker positive correlation with charges (r = 0.20); the average charge is $8,839 in the '10 to 20' BMI group and $10,850 in the '20 to 30' group.",
+    "Sex (r = -0.06) and region (r = -0.01) are almost uncorrelated with charges, and these correlations do not show that any factor causes higher charges."
+  ],
+  "charts": [
+    {
+      "title": "Age Category vs Premium Insurance Charge",
+      "filename": "charges_by_age.png"
+    },
+    {
+      "title": "BMI Category vs Premium Insurance Charge",
+      "filename": "charges_by_bmi.png"
+    }
+  ]
+}

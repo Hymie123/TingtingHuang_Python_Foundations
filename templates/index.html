@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">Foundations of Python · Labs 1–6</p>
+    <h1>{{ page_title }}</h1>
+    <p>
+        Records represented: <strong>{{ summary.record_count }}</strong>
+    </p>
+</section>
+
+<section aria-labelledby="metrics-heading">
+    <h2 id="metrics-heading">Descriptive Statistics</h2>
+    <div class="metric-grid">
+        {% for name, stats in summary.descriptive_statistics.items() %}
+<article class="metric-card">
+    <h3>{{ name|capitalize }}</h3>
+    <p>Mean: {{ "%.2f"|format(stats.mean) }}</p>
+    <p>Median: {{ "%.2f"|format(stats.median) }}</p>
+    <p>Std. dev.: {{ "%.2f"|format(stats.standard_deviation) }}</p>
+    <p>Min: {{ "%.2f"|format(stats.minimum) }} · Max: {{ "%.2f"|format(stats.maximum) }}</p>
+</article>
+{% endfor %}
+    </div>
+</section>
+
+<section aria-labelledby="charts-heading">
+    <h2 id="charts-heading">Visualizations</h2>
+    <div class="chart-grid">
+        {% for chart in summary.charts %}
+<figure>
+    <img src="{{ url_for('static', filename='generated/' ~ chart.filename) }}" alt="{{ chart.title }}">
+    <figcaption>{{ chart.title }}</figcaption>
+</figure>
+{% endfor %}
+    </div>
+</section>
+
+<section aria-labelledby="correlations-heading">
+    <h2 id="correlations-heading">Correlations</h2>
+    <ul class="correlation-list">
+    <li>Age and charges: {{ "%.2f"|format(summary.correlations.age_and_charges) }}</li>
+    <li>BMI and charges: {{ "%.2f"|format(summary.correlations.bmi_and_charges) }}</li>
+    <li>Region and charges: {{ "%.2f"|format(summary.correlations.region_and_charges) }}</li>
+    <li>Sex and charges: {{ "%.2f"|format(summary.correlations.sex_and_charges) }}</li>
+</ul>
+</section>
+{% endblock %}
