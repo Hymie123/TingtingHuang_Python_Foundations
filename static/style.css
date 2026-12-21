@@ -1,0 +1,57 @@
+:root {
+    color-scheme: light;
+    --ink: #172033;
+    --accent: #3155e7;
+    --surface: #f4f6ff;
+    --border: #d9def4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: #ffffff;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem max(1rem, calc((100% - 70rem) / 2));
+    border-bottom: 1px solid var(--border);
+}
+
+.site-header nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.brand { color: var(--ink); font-weight: 700; text-decoration: none; }
+.page-shell { width: min(70rem, calc(100% - 2rem)); margin: 0 auto; }
+.hero { max-width: 52rem; padding: 4rem 0 2rem; }
+.compact-hero { padding-bottom: 1rem; }
+.hero h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 4.8rem); line-height: 1.05; }
+.eyebrow { color: var(--accent); font-weight: 700; }
+
+.metric-grid,
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+}
+
+.metric-card,
+.chart-card,
+.finding-card {
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+}
+
+.chart-card img { display: block; width: 100%; height: auto; }
+.finding-list { display: grid; gap: 1rem; padding-bottom: 4rem; }
+
+/* TODO: add any additional responsive rules needed by your completed templates. */
